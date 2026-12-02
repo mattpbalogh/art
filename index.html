@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mattèo Balogh – Art for accommodation and other enterprises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --ink: #2a2622;
+    --muted: #7a7168;
+    --line: #e2dbd1;
+    --accent: #9a6b3f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  header {
+    text-align: center;
+    padding: 64px 24px 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+  header p {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  header h1 a { color: inherit; text-decoration: none; }
+
+  /* ---------- Gallery grids ---------- */
+  main { padding: 48px 0 24px; }
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 1000px) { .categories { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .categories { grid-template-columns: 1fr; } }
+
+  .card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-align: center;
+    font: inherit;
+    width: 100%;
+  }
+  .card .frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #e9e3da;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .card:hover img, .card:focus-visible img { transform: scale(1.04); }
+  .card h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    margin-top: 14px;
+    transition: color 0.2s;
+  }
+  .card:hover h2, .card:focus-visible h2 { color: var(--accent); }
+  .card .count { font-size: 0.85rem; color: var(--muted); }
+
+  /* Sub-gallery */
+  .subhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .subhead h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 2.4rem;
+  }
+  .back {
+    background: none;
+    border: 1px solid var(--line);
+    padding: 8px 18px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 999px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .back:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Justified rows: every photo in a row shares a height, and each one's
+     width follows its own shape (wide, landscape or portrait). */
+  .photos {
+    --row-h: 260px;               /* target row height – change to taste */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .photos::after {                /* stops the last row stretching too far */
+    content: "";
+    flex-grow: 999;
+  }
+  @media (max-width: 700px) { .photos { --row-h: 170px; } }
+  .photo {
+    --r: 1.778;                   /* shape (width ÷ height), set per photo once it loads */
+    flex-grow: var(--r);
+    flex-basis: calc(var(--r) * var(--row-h));
+    min-width: 0;
+    max-width: 100%;
+    background: none; border: none; padding: 0; cursor: zoom-in;
+    display: block; text-align: left; font: inherit; color: inherit;
+  }
+  .photo .frame {
+    aspect-ratio: var(--r);
+    overflow: hidden;
+    background: #e9e3da;
+  }
+  .photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.5s ease, opacity 0.3s;
+  }
+  .photo:hover img { transform: scale(1.03); }
+  .photo .cap { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+  /* Placeholder shown if an image file is missing */
+  .frame.missing {
+    display: flex; align-items: center; justify-content: center;
+    background: repeating-linear-gradient(45deg, #ece6dd, #ece6dd 10px, #e4ddd2 10px, #e4ddd2 20px);
+    color: var(--muted); font-size: 0.8rem; padding: 12px; text-align: center;
+  }
+  .frame.missing img { display: none; }
+
+  .hidden { display: none !important; }
+
+  /* ---------- About ---------- */
+  #about {
+    border-top: 1px solid var(--line);
+    margin-top: 64px;
+    padding: 56px 0 72px;
+  }
+  #about h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+  }
+  .about-body {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+  .about-body .portrait {
+    flex: 0 0 180px;              /* width of the About photo – change to taste */
+    width: 180px;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  /* Height follows the photo's own shape, so portrait or landscape both work */
+  .about-body .portrait img { width: 100%; height: auto; display: block; }
+  .about-body p { max-width: 62ch; font-size: 1.05rem; }
+  .about-body p + p { margin-top: 12px; }
+  @media (max-width: 520px) {
+    .about-body { flex-direction: column; }
+  }
+
+  footer {
+    text-align: center; font-size: 0.8rem; color: var(--muted);
+    padding: 0 0 32px;
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(20, 17, 14, 0.78);
+    backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 4vh 4vw;
+    z-index: 100;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox figure {
+    position: relative;
+    max-width: 92vw; max-height: 88vh;
+    display: flex; flex-direction: column; align-items: center;
+    transform: scale(0.97);
+    transition: transform 0.25s ease;
+  }
+  .lightbox.open figure { transform: scale(1); }
+  .lightbox img {
+    max-width: 92vw; max-height: 80vh;
+    object-fit: contain;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+    background: #222;
+  }
+  .lightbox figcaption {
+    color: #f1ece4; margin-top: 12px; font-size: 0.95rem; text-align: center;
+  }
+  .lb-btn {
+    position: absolute;
+    background: rgba(255,255,255,0.92);
+    border: none; cursor: pointer;
+    width: 42px; height: 42px; border-radius: 50%;
+    font-size: 1.4rem; line-height: 1;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .lb-btn:hover { background: #fff; transform: scale(1.08); }
+  .lb-close { top: -16px; right: -16px; }
+  .lb-prev, .lb-next { top: 50%; margin-top: -21px; }
+  .lb-prev { left: -60px; }
+  .lb-next { right: -60px; }
+  @media (max-width: 700px) {
+    .lb-close { top: -50px; right: 0; }
+    .lb-prev { left: 4px; }
+    .lb-next { right: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><a href="#">Mattèo Balogh art</a></h1>
+  <p>for accommodation and other enterprises</p>
+</header>
+
+<main class="wrap">
+  <!-- The four category cards -->
+  <section id="home">
+    <div class="categories" id="categories"></div>
+  </section>
+
+  <!-- A single category's photos -->
+  <section id="gallery" class="hidden">
+    <div class="subhead">
+      <h2 id="gallery-title"></h2>
+      <button class="back" id="back-btn">&larr; All collections</button>
+    </div>
+    <div class="photos" id="photos"></div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About</h2>
+    <div class="about-body">
+      <div class="portrait">
+        <!-- Replace with your own small image -->
+        <img src="images/about.jpg" alt="Mattèo Balogh"
+             onerror="if(!this.dataset.t){this.dataset.t=1;this.src='about.jpg';}">
+      </div>
+      <div>
+        <p>Mattèo Balogh lives across several locations in Australia and in Italy. He is a retired behavioural scientist, exploring the essence of locations by visualisation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; <span id="year"></span> Mattèo Balogh</footer>
+
+<!-- Lightbox popup -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <figure>
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-cap"></figcaption>
+    <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">&#8249;</button>
+    <button class="lb-btn lb-next" id="lb-next" aria-label="Next">&#8250;</button>
+  </figure>
+</div>
+
+<script>
+/* =====================================================================
+   YOUR PHOTOS — this is the only part you need to edit.
+
+   - All photos live in one "images" folder next to this index.html.
+   - "cover" is the image shown on the front page for that collection.
+   - To add a photo, copy a line like
+         { src: "images/Coastal (21).jpg", caption: "Sunrise, Bondi" },
+     and paste it into the list. Caption is optional ("" for none).
+   - GitHub is fussy about capitals: "Coastal (1).jpg" and
+     "coastal (1).JPG" count as different files, so match exactly.
+   ===================================================================== */
+const COLLECTIONS = [
+  {
+    id: "coastal",
+    title: "Coastal",
+    cover: "images/Coastal (1).jpg",
+    photos: [
+      { src: "images/Coastal (1).jpg", caption: "" },
+      { src: "images/Coastal (2).jpg", caption: "" },
+      { src: "images/Coastal (3).jpg", caption: "" },
+      { src: "images/Coastal (4).jpg", caption: "" },
+      { src: "images/Coastal (5).jpg", caption: "" },
+      { src: "images/Coastal (6).jpg", caption: "" },
+      { src: "images/Coastal (7).jpg", caption: "" },
+      { src: "images/Coastal (8).jpg", caption: "" },
+      { src: "images/Coastal (9).jpg", caption: "" },
+      { src: "images/Coastal (10).jpg", caption: "" },
+      { src: "images/Coastal (11).jpg", caption: "" },
+      { src: "images/Coastal (12).jpg", caption: "" },
+      { src: "images/Coastal (13).jpg", caption: "" },
+      { src: "images/Coastal (14).jpg", caption: "" },
+      { src: "images/Coastal (15).jpg", caption: "" },
+      { src: "images/Coastal (16).jpg", caption: "" },
+      { src: "images/Coastal (17).jpg", caption: "" },
+      { src: "images/Coastal (18).jpg", caption: "" },
+      { src: "images/Coastal (19).jpg", caption: "" },
+      { src: "images/Coastal (20).jpg", caption: "" },
+    ]
+  },
+  {
+    id: "colourful",
+    title: "Colourful",
+    cover: "images/Colourful (1).jpg",
+    photos: [
+      { src: "images/Colourful (1).jpg", caption: "" },
+      { src: "images/Colourful (2).jpg", caption: "" },
+      { src: "images/Colourful (3).jpg", caption: "" },
+      { src: "images/Colourful (4).jpg", caption: "" },
+      { src: "images/Colourful (5).jpg", caption: "" },
+      { src: "images/Colourful (6).jpg", caption: "" },
+      { src: "images/Colourful (7).jpg", caption: "" },
+      { src: "images/Colourful (8).jpg", caption: "" },
+      { src: "images/Colourful (9).jpg", caption: "" },
+      { src: "images/Colourful (10).jpg", caption: "" },
+      { src: "images/Colourful (11).jpg", caption: "" },
+    ]
+  },
+  {
+    id: "cool-climate",
+    title: "Cool climate",
+    cover: "images/Cool climate (1).jpg",
+    photos: [
+      { src: "images/Cool climate (1).jpg", caption: "" },
+      { src: "images/Cool climate (2).jpg", caption: "" },
+      { src: "images/Cool climate (3).jpg", caption: "" },
+      { src: "images/Cool climate (4).jpg", caption: "" },
+      { src: "images/Cool climate (5).jpg", caption: "" },
+    ]
+  },
+  {
+    id: "moody",
+    title: "Moody",
+    cover: "images/Moody (1).jpg",
+    photos: [
+      { src: "images/Moody (1).jpg", caption: "" },
+      { src: "images/Moody (2).jpg", caption: "" },
+      { src: "images/Moody (3).jpg", caption: "" },
+      { src: "images/Moody (4).jpg", caption: "" },
+      { src: "images/Moody (5).jpg", caption: "" },
+      { src: "images/Moody (6).jpg", caption: "" },
+      { src: "images/Moody (7).jpg", caption: "" },
+      { src: "images/Moody (8).jpg", caption: "" },
+      { src: "images/Moody (9).jpg", caption: "" },
+      { src: "images/Moody (10).jpg", caption: "" },
+      { src: "images/Moody (11).jpg", caption: "" },
+      { src: "images/Moody (12).jpg", caption: "" },
+      { src: "images/Moody (13).jpg", caption: "" },
+      { src: "images/Moody (14).jpg", caption: "" },
+      { src: "images/Moody (15).jpg", caption: "" },
+      { src: "images/Moody (16).jpg", caption: "" },
+      { src: "images/Moody (17).jpg", caption: "" },
+      { src: "images/Moody (18).jpg", caption: "" },
+      { src: "images/Moody (19).jpg", caption: "" },
+      { src: "images/Moody (20).jpg", caption: "" },
+      { src: "images/Moody (21).jpg", caption: "" },
+      { src: "images/Moody (22).jpg", caption: "" },
+      { src: "images/Moody (23).jpg", caption: "" },
+      { src: "images/Moody (24).jpg", caption: "" },
+      { src: "images/Moody (25).jpg", caption: "" },
+    ]
+  },
+  {
+    id: "sky",
+    title: "Sky",
+    cover: "images/Sky (1).jpg",
+    photos: [
+      { src: "images/Sky (1).jpg", caption: "" },
+      { src: "images/Sky (2).jpg", caption: "" },
+      { src: "images/Sky (3).jpg", caption: "" },
+      { src: "images/Sky (4).jpg", caption: "" },
+      { src: "images/Sky (5).jpg", caption: "" },
+      { src: "images/Sky (6).jpg", caption: "" },
+      { src: "images/Sky (7).jpg", caption: "" },
+      { src: "images/Sky (8).jpg", caption: "" },
+      { src: "images/Sky (9).jpg", caption: "" },
+      { src: "images/Sky (10).jpg", caption: "" },
+    ]
+  },
+  {
+    id: "surreal",
+    title: "Surreal",
+    cover: "images/Surreal (1).jpg",
+    photos: [
+      { src: "images/Surreal (1).jpg", caption: "" },
+      { src: "images/Surreal (2).jpg", caption: "" },
+      { src: "images/Surreal (3).jpg", caption: "" },
+      { src: "images/Surreal (4).jpg", caption: "" },
+      { src: "images/Surreal (5).jpg", caption: "" },
+      { src: "images/Surreal (6).jpg", caption: "" },
+      { src: "images/Surreal (7).jpg", caption: "" },
+      { src: "images/Surreal (8).jpg", caption: "" },
+      { src: "images/Surreal (9).jpg", caption: "" },
+      { src: "images/Surreal (10).jpg", caption: "" },
+      { src: "images/Surreal (11).jpg", caption: "" },
+    ]
+  },
+  {
+    id: "texture",
+    title: "Texture",
+    cover: "images/Texture (1).jpg",
+    photos: [
+      { src: "images/Texture (1).jpg", caption: "" },
+      { src: "images/Texture (2).jpg", caption: "" },
+      { src: "images/Texture (3).jpg", caption: "" },
+      { src: "images/Texture (4).jpg", caption: "" },
+      { src: "images/Texture (5).jpg", caption: "" },
+      { src: "images/Texture (6).jpg", caption: "" },
+      { src: "images/Texture (7).jpg", caption: "" },
+      { src: "images/Texture (8).jpg", caption: "" },
+      { src: "images/Texture (9).jpg", caption: "" },
+      { src: "images/Texture (10).jpg", caption: "" },
+      { src: "images/Texture (11).jpg", caption: "" },
+      { src: "images/Texture (12).jpg", caption: "" },
+    ]
+  },
+  {
+    id: "travel",
+    title: "Travel",
+    cover: "images/Travel (1).jpg",
+    photos: [
+      { src: "images/Travel (1).jpg", caption: "" },
+      { src: "images/Travel (2).jpg", caption: "" },
+      { src: "images/Travel (3).jpg", caption: "" },
+      { src: "images/Travel (4).jpg", caption: "" },
+      { src: "images/Travel (5).jpg", caption: "" },
+      { src: "images/Travel (6).jpg", caption: "" },
+      { src: "images/Travel (7).jpg", caption: "" },
+      { src: "images/Travel (8).jpg", caption: "" },
+      { src: "images/Travel (9).jpg", caption: "" },
+      { src: "images/Travel (10).jpg", caption: "" },
+      { src: "images/Travel (11).jpg", caption: "" },
+      { src: "images/Travel (12).jpg", caption: "" },
+      { src: "images/Travel (13).jpg", caption: "" },
+      { src: "images/Travel (14).jpg", caption: "" },
+      { src: "images/Travel (15).jpg", caption: "" },
+      { src: "images/Travel (16).jpg", caption: "" },
+      { src: "images/Travel (17).jpg", caption: "" },
+      { src: "images/Travel (18).jpg", caption: "" },
+      { src: "images/Travel (19).jpg", caption: "" },
+      { src: "images/Travel (20).jpg", caption: "" },
+      { src: "images/Travel (21).jpg", caption: "" },
+      { src: "images/Travel (22).jpg", caption: "" },
+      { src: "images/Travel (23).jpg", caption: "" },
+      { src: "images/Travel (24).jpg", caption: "" },
+      { src: "images/Travel (25).jpg", caption: "" },
+      { src: "images/Travel (26).jpg", caption: "" },
+      { src: "images/Travel (27).jpg", caption: "" },
+      { src: "images/Travel (28).jpg", caption: "" },
+      { src: "images/Travel (29).jpg", caption: "" },
+      { src: "images/Travel (30).jpg", caption: "" },
+      { src: "images/Travel (31).jpg", caption: "" },
+    ]
+  },
+];
+/* ===================== end of the part to edit ===================== */
+
+
+const $ = (id) => document.getElementById(id);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Photos are looked for in the "images" folder first. If one isn't there,
+// the page tries the top folder (next to index.html) instead.
+function altPath(path) {
+  return path.replace(/^images\//, "");
+}
+
+// If an image can't be found in either place, show a soft placeholder instead of a broken icon
+function attachFallback(img, label) {
+  img.addEventListener("error", () => {
+    const alt = altPath(label);
+    if (!img.dataset.triedAlt && alt !== label) {
+      img.dataset.triedAlt = "1";
+      img.src = encodeURI(alt);
+      return;
+    }
+    const frame = img.parentElement;
+    frame.classList.add("missing");
+    if (!frame.querySelector(".missing-label")) {
+      const s = document.createElement("span");
+      s.className = "missing-label";
+      s.textContent = label;
+      frame.appendChild(s);
+    }
+  });
+}
+
+// ---------- Front page: four collection cards ----------
+function renderCategories() {
+  const wrap = $("categories");
+  wrap.innerHTML = "";
+  COLLECTIONS.forEach((c) => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = "#" + c.id;
+    a.innerHTML = `
+      <div class="frame"><img loading="lazy" alt="${c.title}"></div>
+      <h2>${c.title}</h2>
+      <div class="count">${c.photos.length} ${c.photos.length === 1 ? "work" : "works"}</div>`;
+    const img = a.querySelector("img");
+    attachFallback(img, c.cover);
+    img.src = encodeURI(c.cover);
+    wrap.appendChild(a);
+  });
+}
+
+// ---------- A single collection ----------
+let current = null;   // the collection being viewed
+let lbIndex = 0;      // which photo is in the lightbox
+
+function renderGallery(c) {
+  current = c;
+  $("gallery-title").textContent = c.title;
+  const grid = $("photos");
+  grid.innerHTML = "";
+  c.photos.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.className = "photo";
+    b.innerHTML = `<div class="frame"><img loading="lazy" alt="${p.caption || c.title}"></div>` +
+                  (p.caption ? `<div class="cap">${p.caption}</div>` : "");
+    const img = b.querySelector("img");
+    attachFallback(img, p.src);
+    // Once the photo loads, use its real proportions for its slot in the row
+    img.addEventListener("load", () => {
+      if (img.naturalWidth && img.naturalHeight) {
+        b.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
+      }
+    });
+    img.src = encodeURI(p.src);
+    b.addEventListener("click", () => openLightbox(i));
+    grid.appendChild(b);
+  });
+}
+
+// ---------- Simple routing via the address bar (#coastal etc.) ----------
+// This means the browser Back button works, and you can link straight to a collection.
+function route() {
+  const id = location.hash.replace("#", "");
+  const c = COLLECTIONS.find((x) => x.id === id);
+  if (c) {
+    renderGallery(c);
+    $("home").classList.add("hidden");
+    $("gallery").classList.remove("hidden");
+    window.scrollTo({ top: 0 });
+  } else {
+    current = null;
+    $("gallery").classList.add("hidden");
+    $("home").classList.remove("hidden");
+    if (id === "about") $("about").scrollIntoView();
+  }
+}
+$("back-btn").addEventListener("click", () => { location.hash = ""; });
+window.addEventListener("hashchange", route);
+
+// ---------- Lightbox ----------
+const lb = $("lightbox");
+
+function showPhoto() {
+  const p = current.photos[lbIndex];
+  $("lb-img").dataset.path = p.src;
+  delete $("lb-img").dataset.triedAlt;
+  $("lb-img").src = encodeURI(p.src);
+  $("lb-img").alt = p.caption || current.title;
+  $("lb-cap").textContent = p.caption || "";
+  const many = current.photos.length > 1;
+  $("lb-prev").classList.toggle("hidden", !many);
+  $("lb-next").classList.toggle("hidden", !many);
+}
+function openLightbox(i) {
+  lbIndex = i;
+  showPhoto();
+  lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+function step(d) {
+  const n = current.photos.length;
+  lbIndex = (lbIndex + d + n) % n;
+  showPhoto();
+}
+
+// Popup: if the photo isn't in "images", try the top folder
+$("lb-img").addEventListener("error", () => {
+  const img = $("lb-img");
+  const path = img.dataset.path || "";
+  const alt = altPath(path);
+  if (!img.dataset.triedAlt && alt !== path) {
+    img.dataset.triedAlt = "1";
+    img.src = encodeURI(alt);
+  }
+});
+
+$("lb-close").addEventListener("click", closeLightbox);
+$("lb-prev").addEventListener("click", (e) => { e.stopPropagation(); step(-1); });
+$("lb-next").addEventListener("click", (e) => { e.stopPropagation(); step(1); });
+// Click anywhere outside the photo closes it
+lb.addEventListener("click", (e) => {
+  if (e.target === lb) closeLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+
+// ---------- Go ----------
+renderCategories();
+route();
+</script>
+</body>
+</html>
